@@ -29,7 +29,6 @@ GrafoFW* criar_grafo(int num_vertices) {
 void adicionar_aresta(GrafoFW *g, int u, int v, int peso) {
     if (!g || u < 0 || u >= g->num_vertices || v < 0 || v >= g->num_vertices) return;
     
-    // Caso existam múltiplas arestas entre u e v, mantém a de menor peso
     if (peso < g->dist[u][v]) {
         g->dist[u][v] = peso;
         g->next[u][v] = v;
@@ -40,11 +39,9 @@ int executar_floyd_warshall(GrafoFW *g) {
     if (!g) return -1;
     int V = g->num_vertices;
 
-    // Programação Dinâmica: testa cada vértice k como intermediário
     for (int k = 0; k < V; k++) {
         for (int i = 0; i < V; i++) {
             for (int j = 0; j < V; j++) {
-                // Evita soma com infinito para não ocorrer overflow
                 if (g->dist[i][k] != INF && g->dist[k][j] != INF) {
                     if (g->dist[i][k] + g->dist[k][j] < g->dist[i][j]) {
                         g->dist[i][j] = g->dist[i][k] + g->dist[k][j];
@@ -55,7 +52,6 @@ int executar_floyd_warshall(GrafoFW *g) {
         }
     }
 
-    // Verifica existência de ciclo negativo (diagonal principal < 0)
     for (int i = 0; i < V; i++) {
         if (g->dist[i][i] < 0) {
             return -1;
