@@ -3,7 +3,7 @@
 - Aluna: Brenda Letícia do Nascimento Dias
 - Matrícula: 20250105008
 - Algoritmo Escolhido: Algoritmo 2 — Floyd-Warshall (Caminhos Mínimos entre Todos os Pares)
-- Link do Vídeo: [Cole aqui o link do YouTube (não listado) ou Google Drive]
+- Link do Vídeo: https://www.youtube.com/watch?v=lM-1XNXvsvQ
 
 
 ## Como Compilar
